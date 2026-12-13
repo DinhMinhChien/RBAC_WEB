@@ -58,12 +58,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useEffect, useCallback, useRef } = React;
-const API_BASE = "http://localhost:3001/api/v1";
+const API_BASE = "https://rbac-backend-fx5s.onrender.com/api/v1";
 const TOKEN_KEY = "rbac_token";
 const getToken = () => sessionStorage.getItem(TOKEN_KEY);
 const setToken = (t) => (t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY));
 
-const api = axios.create({ baseURL: API_BASE, timeout: 10000 });
+const api = axios.create({ baseURL: API_BASE, timeout: 60000 });
 api.interceptors.request.use((config) => {
   const token = getToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
